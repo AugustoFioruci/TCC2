@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.coverage
+htmlcov/
+data/*.csv
+data/*.db
+artifacts/models/*.joblib
+artifacts/training_report.json
+runtime/postgres-data/
+runtime/*.log
+runtime/*.pid
+!data/.gitkeep
+!artifacts/models/.gitkeep
