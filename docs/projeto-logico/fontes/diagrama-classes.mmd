@@ -1,0 +1,129 @@
+classDiagram
+    direction LR
+
+    namespace Identidade {
+        class Pessoa {
+            +string nome
+            +string documento
+            +string email
+            +vinculosVigentes(data)
+        }
+        class Vinculo {
+            +TipoVinculo tipo
+            +string papelFuncao
+            +date dataInicio
+            +date dataFim
+            +StatusVinculo status
+            +estaVigente(data) bool
+        }
+        class UnidadeOrganizacional {
+            +string nome
+            +string tipoUnidade
+            +bool ativo
+        }
+        class PerfilAcesso {
+            +string nome
+            +bool ativo
+        }
+        class CartaoRFID {
+            +string codigoTag
+            +StatusCartao status
+            +date dataEmissao
+            +date dataBloqueio
+            +estaAtivo() bool
+        }
+    }
+
+    namespace EstruturaFisica {
+        class Local {
+            +string nome
+            +string tipoLocal
+            +bool ativo
+        }
+        class AreaAcesso {
+            +string nome
+            +string tipoArea
+            +int nivelRestricao
+            +time horaInicio
+            +time horaFim
+            +bool ativo
+        }
+        class PontoAcesso {
+            +string nome
+            +string tipo
+            +SentidoControlado sentido
+            +StatusPonto status
+            +resolverMovimento(lado)
+        }
+        class LeitorRFID {
+            +string identificador
+            +LadoLeitor lado
+            +StatusLeitor status
+            +datetime ultimoPing
+        }
+    }
+
+    namespace AutorizacaoEvento {
+        class PermissaoAcesso {
+            +time horaInicio
+            +time horaFim
+            +StatusPermissao status
+            +cobre(dataHora) bool
+        }
+        class PermissaoDia {
+            +DiaSemana diaSemana
+        }
+        class RegistroAcesso {
+            +string codigoTagLido
+            +datetime dataHora
+            +TipoAcesso tipoAcesso
+            +ResultadoLeitura resultado
+            +string motivoRegra
+            +OrigemEvento origem
+        }
+    }
+
+    namespace InteligenciaArtificial {
+        class ModeloDeteccao {
+            +string algoritmo
+            +string versao
+            +float limiarAnomalia
+            +json metricas
+            +bool ativo
+            +classificar(caracteristicas)
+        }
+        class AnaliseModelo {
+            +float scoreAnomalia
+            +Classificacao classificacao
+            +float tempoProcessamentoMs
+            +datetime dataProcessamento
+        }
+        class Alerta {
+            +NivelAlerta nivel
+            +string mensagem
+            +StatusAlerta status
+            +datetime dataHora
+            +alterarStatus(novoStatus)
+        }
+    }
+
+    Pessoa "1" --> "0..*" Vinculo : possui
+    Pessoa "1" --> "0..*" CartaoRFID : recebe
+    UnidadeOrganizacional "0..1" --> "0..*" Vinculo : aloca
+    PerfilAcesso "1" --> "0..*" Vinculo : classifica
+
+    Local "1" *-- "0..*" AreaAcesso : contém
+    UnidadeOrganizacional "0..1" --> "0..*" AreaAcesso : administra
+    AreaAcesso "0..1" <-- "0..*" PontoAcesso : origem
+    AreaAcesso "0..1" <-- "0..*" PontoAcesso : destino
+    PontoAcesso "1" *-- "0..*" LeitorRFID : possui
+
+    PerfilAcesso "1" --> "0..*" PermissaoAcesso : define
+    AreaAcesso "1" --> "0..*" PermissaoAcesso : autoriza
+    PermissaoAcesso "1" *-- "1..7" PermissaoDia : vigora em
+
+    CartaoRFID "0..1" --> "0..*" RegistroAcesso : identifica
+    LeitorRFID "1" --> "0..*" RegistroAcesso : registra
+    RegistroAcesso "1" --> "0..*" AnaliseModelo : é analisado
+    ModeloDeteccao "1" --> "0..*" AnaliseModelo : processa
+    AnaliseModelo "1" --> "0..1" Alerta : pode gerar

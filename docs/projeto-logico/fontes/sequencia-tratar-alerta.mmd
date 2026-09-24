@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor O as Operador de segurança
+    participant D as Painel / cliente operacional
+    participant API as API de alertas
+    participant DB as PostgreSQL
+
+    O->>D: Consulta alertas pendentes
+    D->>API: GET /alerts?status=NOVO
+    API->>DB: Buscar alerta, análise e acesso
+    DB-->>API: Alertas encontrados
+    API-->>D: Pessoa, local, área, modelo,<br/>score, nível e horário
+    D-->>O: Exibe ocorrências
+
+    O->>D: Seleciona novo estado
+    D->>API: PATCH /alerts/{id}/status
+    alt Alerta não encontrado
+        API-->>D: Erro 404
+    else Alerta encontrado
+        API->>DB: Atualizar status
+        API->>DB: COMMIT
+        API-->>D: Alerta atualizado
+        D-->>O: NOVO, EM_ANALISE,<br/>CONFIRMADO ou DESCARTADO
+    end

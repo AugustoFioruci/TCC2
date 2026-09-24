@@ -1,0 +1,40 @@
+flowchart LR
+    classDef ator fill:#ffffff,stroke:#334155,stroke-width:1.5px,color:#0f172a
+    classDef caso fill:#eff6ff,stroke:#1d4ed8,stroke-width:1.5px,color:#0f172a
+    classDef ia fill:#f5f3ff,stroke:#6d28d9,stroke-width:1.5px,color:#0f172a
+
+    pessoa["Pessoa usuária<br/>(estudante, funcionário,<br/>terceirizado ou visitante)"]:::ator
+    leitor["Leitor RFID"]:::ator
+    admin["Administrador de acesso"]:::ator
+    operador["Operador de segurança"]:::ator
+    cientista["Responsável pelos modelos"]:::ator
+
+    subgraph sistema["Sistema inteligente de controle de acesso"]
+        direction TB
+        uc01(["UC01 — Manter pessoas,<br/>vínculos e cartões"]):::caso
+        uc02(["UC02 — Configurar estrutura física"]):::caso
+        uc03(["UC03 — Definir perfis e permissões"]):::caso
+        uc04(["UC04 — Processar tentativa de acesso"]):::caso
+        uc05(["UC05 — Validar autorização"]):::caso
+        uc06(["UC06 — Registrar tentativa"]):::caso
+        uc07(["UC07 — Analisar comportamento com IA"]):::ia
+        uc08(["UC08 — Gerar alerta de anomalia"]):::ia
+        uc09(["UC09 — Monitorar acessos e indicadores"]):::caso
+        uc10(["UC10 — Tratar alerta"]):::caso
+        uc11(["UC11 — Treinar e ativar modelo"]):::ia
+    end
+
+    pessoa --- uc04
+    leitor --- uc04
+    admin --- uc01
+    admin --- uc02
+    admin --- uc03
+    operador --- uc09
+    operador --- uc10
+    cientista --- uc11
+
+    uc04 -. "«include»" .-> uc05
+    uc04 -. "«include»" .-> uc06
+    uc07 -. "«extend»<br/>[modelo ativo e evento persistido]" .-> uc04
+    uc08 -. "«extend»<br/>[classificação ANÔMALO]" .-> uc07
+    uc10 -. "«extend»<br/>[alerta selecionado]" .-> uc09

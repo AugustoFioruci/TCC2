@@ -48,6 +48,21 @@ As 15 entidades estão divididas em quatro grupos:
 O diagrama e sua explicação completa ficam em [`docs/mer`](docs/mer) e
 [`docs/modelo_dados.md`](docs/modelo_dados.md).
 
+## Projeto lógico e UML
+
+A especificação lógica complementar ao MER está em
+[docs/projeto-logico](docs/projeto-logico). Ela contém:
+
+- requisitos funcionais e não funcionais, regras de negócio e limites do protótipo;
+- diagrama e especificação de casos de uso;
+- diagrama UML de classes;
+- diagramas de sequência do acesso e do tratamento de alerta;
+- matriz de rastreabilidade entre requisitos, classes, casos de uso e código;
+- roteiro detalhado para apresentação ao orientador e à banca.
+
+Os documentos distinguem recursos implementados, parciais e planejados para uma implantação
+real, evitando confundir o protótipo experimental com um produto institucional completo.
+
 ## Estrutura
 
 ```text

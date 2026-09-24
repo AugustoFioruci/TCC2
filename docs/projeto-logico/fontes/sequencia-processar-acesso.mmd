@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    actor U as Pessoa usuária
+    participant L as Leitor RFID / Simulador
+    participant API as API de acesso
+    participant R as Regras de autorização
+    participant DB as PostgreSQL
+    participant IA as Motor de IA
+
+    U->>L: Apresenta a TAG
+    L->>API: TAG, leitor, data/hora e origem
+    API->>DB: Busca leitor e cartão
+
+    alt Leitor não cadastrado
+        DB-->>API: Leitor inexistente
+        API-->>L: Erro 404
+    else Leitor cadastrado
+        DB-->>API: Leitor e cartão, se conhecido
+        API->>R: Avaliar acesso
+        R->>DB: Consultar vínculos, perfis,<br/>permissões e acessos anteriores
+        DB-->>R: Dados da autorização
+
+        alt TAG desconhecida
+            R-->>API: NEGADO — TAG_NAO_CADASTRADA
+        else Cartão conhecido
+            R-->>API: PERMITIDO ou NEGADO + motivo
+        end
+
+        API->>DB: Inserir REGISTRO_ACESSO
+        API->>DB: COMMIT do evento
+        Note over API,DB: A tentativa já está preservada<br/>antes da execução da IA
+
+        API->>IA: Analisar características do acesso
+        alt IA indisponível ou com falha
+            IA--xAPI: Falha operacional
+            API-->>L: Resultado da regra, sem análise
+        else IA disponível
+            IA-->>API: Score, classificação e latência
+            API->>DB: Inserir ANALISE_MODELO
+            alt Classificação ANÔMALO
+                API->>DB: Inserir ALERTA
+            else Classificação NORMAL
+                Note over API,DB: Nenhum alerta é criado
+            end
+            API->>DB: COMMIT da análise e do alerta
+            API-->>L: Resultado, análises e alertas
+        end
+    end
+
