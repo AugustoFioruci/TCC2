@@ -1,0 +1,24 @@
+classDiagram
+    direction LR
+
+    class PerfilAcesso {
+        +nome
+        +status
+    }
+    class PermissaoAcesso {
+        +horaInicio
+        +horaFim
+        +status
+    }
+    class PermissaoDia {
+        +diaSemana
+    }
+    class AreaAcesso {
+        +nome
+        +nivelRestricao
+    }
+
+    PerfilAcesso "1" --> "0..N" PermissaoAcesso : possui
+    AreaAcesso "1" --> "0..N" PermissaoAcesso : é autorizada
+    PermissaoAcesso "1" --> "1..N" PermissaoDia : vale nos dias
+

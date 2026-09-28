@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor P as Pessoa
+    participant L as Leitor RFID
+    participant API as API
+    participant R as Regras
+    participant DB as Banco
+    participant IA as IA
+
+    P->>L: Apresenta a TAG
+    L->>API: Envia TAG, leitor e horário
+    API->>R: Solicita decisão
+    R->>DB: Consulta cartão, vínculos e permissões
+    DB-->>R: Dados encontrados
+    R-->>API: PERMITIDO ou NEGADO + motivo
+    API->>DB: Salva REGISTRO_ACESSO
+    API->>DB: COMMIT
+    Note over API,DB: O evento já está preservado
+
+    opt Existe modelo ativo
+        API->>IA: Envia características do evento
+        alt IA falha
+            IA--xAPI: Falha operacional
+            Note over API,IA: A decisão tradicional é mantida
+        else IA responde
+            IA-->>API: Score e classificação
+            API->>DB: Salva ANALISE_MODELO
+            opt Classificação ANÔMALO
+                API->>DB: Salva ALERTA
+            end
+            API->>DB: COMMIT da análise
+        end
+    end
+
+    API-->>L: Retorna decisão e análise disponível
+

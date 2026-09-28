@@ -1,0 +1,33 @@
+flowchart LR
+    classDef ator fill:#ffffff,stroke:#475569,stroke-width:1.5px,color:#0f172a
+    classDef caso fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef ia fill:#f5f3ff,stroke:#7c3aed,stroke-width:1.5px,color:#0f172a
+
+    pessoa["Pessoa com cartão<br/>estudante, funcionário,<br/>terceirizado ou visitante"]:::ator
+    leitor["Leitor RFID<br/>ou simulador"]:::ator
+    operador["Operador de<br/>segurança"]:::ator
+    tecnico["Responsável<br/>técnico"]:::ator
+
+    subgraph sistema["Sistema de acesso RFID"]
+        direction TB
+        processar(["Processar tentativa<br/>de acesso"]):::caso
+        autorizar(["Verificar<br/>autorização"]):::caso
+        registrar(["Registrar<br/>evento"]):::caso
+        analisar(["Analisar comportamento<br/>com IA"]):::ia
+        alertar(["Gerar alerta<br/>de anomalia"]):::ia
+        consultar(["Consultar acessos,<br/>alertas e indicadores"]):::caso
+        tratar(["Atualizar situação<br/>do alerta"]):::caso
+        treinar(["Treinar e ativar<br/>modelo de IA"]):::ia
+    end
+
+    pessoa --- processar
+    leitor --- processar
+    operador --- consultar
+    operador --- tratar
+    tecnico --- treinar
+
+    processar -. "«include»" .-> autorizar
+    processar -. "«include»" .-> registrar
+    analisar -. "«extend»<br/>modelo ativo" .-> processar
+    alertar -. "«extend»<br/>resultado anômalo" .-> analisar
+

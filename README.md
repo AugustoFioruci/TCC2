@@ -53,6 +53,8 @@ O diagrama e sua explicação completa ficam em [`docs/mer`](docs/mer) e
 A especificação lógica complementar ao MER está em
 [docs/projeto-logico](docs/projeto-logico). Ela contém:
 
+- [versão enxuta para mostrar ao professor](docs/projeto-logico/PROJETO_LOGICO_PARA_PROFESSOR.md);
+- [explicação pronta para a apresentação](docs/projeto-logico/COMO_APRESENTAR_AO_ORIENTADOR.md);
 - requisitos funcionais e não funcionais, regras de negócio e limites do protótipo;
 - diagrama e especificação de casos de uso;
 - diagrama UML de classes;

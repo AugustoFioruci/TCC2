@@ -15,7 +15,17 @@ diferentes:
 | Diagrama de classes | Quais conceitos formam o domínio e quais responsabilidades possuem? |
 | Diagramas de sequência | Como os participantes colaboram em um cenário específico? |
 
-## Conteúdo
+## Para mostrar ao professor
+
+Use primeiro estes dois arquivos:
+
+- [Projeto lógico — versão enxuta para apresentação](PROJETO_LOGICO_PARA_PROFESSOR.md)
+- [Como apresentar ao orientador](COMO_APRESENTAR_AO_ORIENTADOR.md)
+
+Essa versão possui um caso de uso menor, o diagrama de classes separado em três partes e
+uma sequência simplificada. A explicação das cardinalidades do MER também está incluída.
+
+## Material detalhado
 
 - [Requisitos funcionais, não funcionais e regras de negócio](requisitos.md)
 - [Diagrama e especificação dos casos de uso](casos-de-uso.md)
@@ -49,4 +59,3 @@ O sistema mantém duas decisões independentes:
 
 O acesso é persistido antes da análise de IA. Portanto, uma falha do modelo não apaga a
 tentativa nem impede a decisão tradicional.
-

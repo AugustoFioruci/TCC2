@@ -1,0 +1,52 @@
+classDiagram
+    direction LR
+
+    class Local {
+        +nome
+        +tipo
+    }
+    class AreaAcesso {
+        +nome
+        +nivelRestricao
+    }
+    class PontoAcesso {
+        +nome
+        +tipo
+    }
+    class LeitorRFID {
+        +identificador
+        +lado
+        +status
+    }
+    class CartaoRFID {
+        +codigoTag
+        +status
+    }
+    class RegistroAcesso {
+        +dataHora
+        +resultado
+        +motivoRegra
+    }
+    class ModeloDeteccao {
+        +algoritmo
+        +versao
+        +limiar
+    }
+    class AnaliseModelo {
+        +score
+        +classificacao
+    }
+    class Alerta {
+        +nivel
+        +status
+    }
+
+    Local "1" --> "0..N" AreaAcesso : contém
+    AreaAcesso "0..1" --> "0..N" PontoAcesso : origem ou destino
+    PontoAcesso "1" --> "0..N" LeitorRFID : possui
+    LeitorRFID "1" --> "0..N" RegistroAcesso : registra
+    CartaoRFID "0..1" --> "0..N" RegistroAcesso : identifica
+    RegistroAcesso "1" --> "0..N" AnaliseModelo : recebe
+    ModeloDeteccao "1" --> "0..N" AnaliseModelo : produz
+    AnaliseModelo "1" --> "0..1" Alerta : pode gerar
+

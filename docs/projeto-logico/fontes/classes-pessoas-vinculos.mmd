@@ -1,0 +1,32 @@
+classDiagram
+    direction LR
+
+    class Pessoa {
+        +nome
+        +documento
+    }
+    class Vinculo {
+        +tipo
+        +papelFuncao
+        +inicio
+        +fim
+        +status
+    }
+    class UnidadeOrganizacional {
+        +nome
+        +tipo
+    }
+    class PerfilAcesso {
+        +nome
+        +status
+    }
+    class CartaoRFID {
+        +codigoTag
+        +status
+    }
+
+    Pessoa "1" --> "0..N" Vinculo : possui
+    Pessoa "1" --> "0..N" CartaoRFID : recebe
+    UnidadeOrganizacional "0..1" --> "0..N" Vinculo : aloca
+    PerfilAcesso "1" --> "0..N" Vinculo : é aplicado
+
